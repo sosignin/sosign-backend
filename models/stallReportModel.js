@@ -52,6 +52,11 @@ const stallReportSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    ownerPhone: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     description: {
       type: String,
       trim: true,

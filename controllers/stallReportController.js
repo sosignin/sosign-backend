@@ -337,6 +337,7 @@ export const createStallReport = asyncHandler(async (req, res) => {
     landmark,
     schoolId,
     shopName,
+    ownerPhone,
     description,
     latitude,
     longitude,
@@ -439,6 +440,7 @@ export const createStallReport = asyncHandler(async (req, res) => {
     grievanceId,
     schoolId: school._id,
     shopName,
+    ownerPhone: ownerPhone ? String(ownerPhone).trim() : "",
     description,
     images: Array.isArray(images) ? images : [],
     location: {
