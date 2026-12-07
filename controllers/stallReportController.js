@@ -359,9 +359,16 @@ export const createStallReport = asyncHandler(async (req, res) => {
   }
 
   // Check if user has signed the petition or is the petition creator
-  const isCreator = petition.user && petition.user.toString() === req.user._id.toString();
-  const hasSigned = petition.signatures.some(
-    (sig) => sig.user.toString() === req.user._id.toString()
+  const starterUserId =
+    petition.petitionStarter?.user?._id?.toString() ||
+    petition.petitionStarter?.user?.toString() ||
+    petition.user?._id?.toString() ||
+    petition.user?.toString();
+  const currentUserId = req.user._id.toString();
+
+  const isCreator = Boolean(starterUserId && starterUserId === currentUserId);
+  const hasSigned = (petition.signatures || []).some(
+    (sig) => (sig.user?._id || sig.user)?.toString() === currentUserId
   );
 
   if (!hasSigned && !isCreator) {
